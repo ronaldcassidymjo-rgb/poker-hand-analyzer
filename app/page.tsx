@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -40,6 +41,7 @@ export default function Home() {
     } catch(e) { setLibraryError(e instanceof Error ? e.message : "Gagal memuat library."); }
     finally { setLibraryLoading(false); }
   }
+
   useEffect(() => { if (tab === "knowledge") loadFiles(); }, [tab]);
 
   function toggle(card: string) {
@@ -105,9 +107,30 @@ export default function Home() {
   return (
     <main className="shell">
       <header className="topbar">
-        <div><div className="eyebrow">PRIVATE STUDY TOOL</div><h1>POKER HAND REVIEW</h1></div>
+        <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+          <img
+            src="/shyu-solver-icon-512.png"
+            alt="SHYU-SOLVER Logo"
+            style={{
+              width: "88px",
+              height: "88px",
+              objectFit: "cover",
+              borderRadius: "14px",
+              border: "1px solid rgba(212,175,55,0.7)",
+              boxShadow: "0 0 20px rgba(212,175,55,0.15)"
+            }}
+          />
+          <div>
+            <div className="eyebrow">PRIVATE STUDY TOOL</div>
+            <h1>SHYU-SOLVER</h1>
+            <div style={{ fontSize: "12px", letterSpacing: "3px", color: "#c9a96e", marginTop: "5px" }}>
+              POKER HAND ANALYZER
+            </div>
+          </div>
+        </div>
         <span className="status">POST-HAND</span>
       </header>
+
       <nav className="mainTabs">
         <button className={tab==="hand"?"mainTab active":"mainTab"} onClick={()=>setTab("hand")}>♠ HAND ANALYZER</button>
         <button className={tab==="knowledge"?"mainTab active":"mainTab"} onClick={()=>setTab("knowledge")}>▤ KNOWLEDGE LIBRARY</button>
@@ -127,6 +150,7 @@ export default function Home() {
           <div className="deck">{deck.map(card=><button key={card} onClick={()=>toggle(card)} className={`deckCard ${cardColor(card)} ${selected.includes(card)?"chosen":""}`}>{card}</button>)}</div>
           <div className="deckFooter"><span className="muted">Tap to select · tap again to remove</span><button className="textButton" onClick={()=>{setHole([]);setBoard([]);setResult(null);setError("");}}>CLEAR ALL</button></div>
         </section>
+
         <section className="panel">
           <div className="sectionHead"><h2>02 / HAND DETAILS</h2><span className="muted">All values in BB</span></div>
           <div className="fields two">
@@ -140,6 +164,7 @@ export default function Home() {
             <div className="field full"><label>NOTES (OPTIONAL)</label><textarea value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Opponent tendencies, previous action, tournament stage..." rows={2}/></div>
           </div>
         </section>
+
         <button className="analyze" disabled={!valid || loading} onClick={analyze}>{loading ? "ANALYZING..." : "ANALYZE HAND →"}</button>
         {error && <div className="error">{error}</div>}
         {result && <div className="result"><div className="eyebrow">RECOMMENDED ACTION</div><div className={`action ${result.toLowerCase()}`}>{result}</div></div>}
@@ -163,6 +188,7 @@ export default function Home() {
           {libraryMessage && <div className="successMsg">{libraryMessage}</div>}
           {libraryError && <div className="error">{libraryError}</div>}
         </section>
+
         <section className="panel">
           <div className="sectionHead"><h2>YOUR MATERIALS</h2><button className="textButton" onClick={loadFiles}>REFRESH</button></div>
           {libraryLoading ? <p className="muted">Loading library...</p> : files.length===0 ? <p className="muted">Belum ada materi. Setup library, lalu upload pelajaran pertama.</p> :
