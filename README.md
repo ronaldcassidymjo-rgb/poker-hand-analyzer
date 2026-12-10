@@ -1,18 +1,24 @@
-# Poker Hand Analyzer
+# Poker Hand Analyzer V2
 
-Private, responsive post-hand review app built with Next.js.
+Private Next.js PWA for retrospective poker hand review and a personal knowledge library.
 
-## Setup
-1. Upload these files to your private GitHub repository.
-2. Import the repository in Vercel.
-3. Add these Environment Variables in Vercel:
-   - `OPENAI_API_KEY` = your OpenAI API key (required for AI analysis; API usage is billed separately)
-   - `APP_PASSWORD` = a private password you choose (recommended)
-   - `OPENAI_MODEL` = `gpt-4.1-mini` (optional; defaults to this)
-4. Deploy.
+## Vercel environment variables
+- `OPENAI_API_KEY`: required OpenAI API key.
+- `APP_PASSWORD`: optional but recommended; Basic Auth password.
+- `OPENAI_MODEL`: optional; defaults to `gpt-4.1-mini`.
+- `VECTOR_STORE_ID`: required after one-time library setup.
 
-The app is intended only for retrospective review after a hand is complete, not real-time assistance during GGPoker play. AI recommendations are not solver-certified.
+## Deploy
+1. Replace repository contents with this project.
+2. Deploy on Vercel.
+3. Open the app, choose Knowledge Library, and click **Set Up Knowledge Library**.
+4. Copy the returned Vector Store ID.
+5. In Vercel Project Settings > Environment Variables, add `VECTOR_STORE_ID` with that value for Production.
+6. Redeploy.
+7. Upload PDF/TXT/MD/DOCX/PPTX files or save personal notes in the Knowledge Library.
 
-## Local development
-`npm install`
-`npm run dev`
+## Notes
+- API usage and file search/storage may incur charges. Configure usage limits/billing in the OpenAI platform.
+- Supported upload size is limited to 25 MB in this starter implementation.
+- Designed for review after hands are complete, not live assistance during active GGPoker play.
+- Recommendations are AI-generated, not solver-certified.
