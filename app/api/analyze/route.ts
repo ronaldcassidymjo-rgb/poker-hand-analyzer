@@ -18,7 +18,7 @@ export async function POST(request: Request) {
         input: prompt,
         tools: [{ type: "file_search", vector_store_ids: [store], max_num_results: 5 }],
         tool_choice: "auto",
-        max_output_tokens: 12
+        max_output_tokens: 32
       })
     });
     const data = await response.json();
